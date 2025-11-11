@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placar Interativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🏆 Placar Interativo</h1>
+
+    <div class="team-selection">
+      <div>
+        <label for="teamA">Equipe A:</label>
+        <input type="text" id="teamA" placeholder="Digite o nome da equipe A">
+      </div>
+      <div>
+        <label for="teamB">Equipe B:</label>
+        <input type="text" id="teamB" placeholder="Digite o nome da equipe B">
+      </div>
+      <button id="startGame">Iniciar Partida</button>
+    </div>
+
+    <div class="scoreboard hidden" id="scoreboard">
+      <div class="team">
+        <h2 id="nameA"></h2>
+        <p class="score" id="scoreA">0</p>
+        <div class="buttons">
+          <button onclick="updateScore('A', 1)">+1</button>
+          <button onclick="updateScore('A', 2)">+2</button>
+          <button onclick="updateScore('A', -1)">-1</button>
+        </div>
+      </div>
+
+      <div class="team">
+        <h2 id="nameB"></h2>
+        <p class="score" id="scoreB">0</p>
+        <div class="buttons">
+          <button onclick="updateScore('B', 1)">+1</button>
+          <button onclick="updateScore('B', 2)">+2</button>
+          <button onclick="updateScore('B', -1)">-1</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="history" class="hidden">
+      <h3>Histórico de Eventos</h3>
+      <ul id="eventList"></ul>
+    </div>
+
+    <button id="reset" class="hidden">Reiniciar</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
